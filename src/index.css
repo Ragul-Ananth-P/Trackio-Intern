@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --color-ledger-950: #14201A;
+  --color-ledger-900: #1E2A24;
+  --color-ledger-800: #29392F;
+  --color-ledger-700: #3B4F42;
+  --color-ledger-600: #566B5B;
+
+  --color-parchment-50: #FBF7EE;
+  --color-parchment-100: #F1E9D8;
+  --color-parchment-200: #E7DBC2;
+  --color-parchment-300: #D8C7A3;
+
+  --color-brass-400: #D3AA63;
+  --color-brass-500: #B98A3D;
+  --color-brass-600: #96702F;
+
+  --color-burgundy-500: #8A4450;
+  --color-burgundy-600: #7A3540;
+  --color-burgundy-700: #602A33;
+
+  --color-ink-900: #201C16;
+  --color-ink-700: #3A342A;
+
+  --color-sage-500: #6E7C6F;
+}
+
+:root { color-scheme: light; }
+html.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-parchment-50);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+  background-color: var(--color-ledger-950);
+  color: var(--color-parchment-100);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+.stitch-border { border: 1px dashed var(--color-brass-500); }
+
+::selection {
+  background-color: var(--color-brass-400);
+  color: var(--color-ink-900);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-brass-500);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-brass-400); border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-parchment-200) 0px, var(--color-parchment-100) 40px, var(--color-parchment-200) 80px);
+  background-size: 600px;
+  animation: shimmer 1.4s infinite linear;
+}
+
+html.dark .skeleton {
+  background: linear-gradient(90deg, var(--color-ledger-800) 0px, var(--color-ledger-700) 40px, var(--color-ledger-800) 80px);
+  background-size: 600px;
+}
